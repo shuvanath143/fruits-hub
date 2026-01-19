@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ItemCard from '../../components/ItemCard';
+import { getItemsFromDB } from '../../lib/database';
 
 export const metadata = {
   title: 'Fresh Fruits Collection - Fruits Hub',
@@ -9,28 +10,8 @@ export const metadata = {
 // Make this page dynamic to avoid static generation issues
 export const dynamic = 'force-dynamic';
 
-async function getItems() {
-  try {
-    // Always use relative URL in production deployment
-    const apiUrl = '/api';
-    
-    const res = await fetch(`${apiUrl}/items`, {
-      cache: "no-store"
-    });
-    
-    if (!res.ok) {
-      throw new Error(`Failed to fetch items: ${res.status}`);
-    }
-    
-    return res.json();
-  } catch (error) {
-    console.error('Error fetching items:', error);
-    return [];
-  }
-}
-
 export default async function ItemsPage() {
-  const items = await getItems();
+  const items = await getItemsFromDB();
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

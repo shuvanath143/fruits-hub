@@ -1,32 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { getItemByIdFromDB } from '../../../lib/database';
 
 // Make this page dynamic to avoid static generation issues
 export const dynamic = 'force-dynamic';
 
-async function getItem(id) {
-  try {
-    // Always use relative URL in production deployment
-    const apiUrl = '/api';
-    
-    const res = await fetch(`${apiUrl}/items/${id}`, {
-      cache: "no-store"
-    });
-    
-    if (!res.ok) {
-      return null;
-    }
-    
-    return res.json();
-  } catch (error) {
-    console.error('Error fetching item:', error);
-    return null;
-  }
-}
-
 export async function generateMetadata({ params }) {
-  const item = await getItem(params.id);
+  const item = await getItemByIdFromDB(params.id);
   
   if (!item) {
     return {
@@ -42,7 +23,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ItemDetailPage({ params }) {
-  const item = await getItem(params.id);
+  const item = await getItemByIdFromDB(params.id);
 
   if (!item) {
     notFound();
@@ -86,7 +67,7 @@ export default async function ItemDetailPage({ params }) {
               height={400}
               className="w-full h-96 object-cover rounded-lg shadow-lg"
             />
-            {item.inStock ? (
+            {item.instock ? (
               <span className="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
                 In Stock
               </span>

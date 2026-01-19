@@ -93,7 +93,7 @@ import clientPromise from "../../../../lib/mongodb";
 
 export async function GET(request, { params }) {
   try {
-    const { id } = await params;
+    const { id } = params;
 
     if (!ObjectId.isValid(id)) {
       return NextResponse.json({ message: "Invalid ID" }, { status: 400 });
